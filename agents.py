@@ -29,3 +29,30 @@ def build_reader_agent():
         tools=[scrape_tool]
     )
 
+#writer chain using lcel
+
+writer_prompt=ChatPromptTemplate.from_messages(
+    [
+        ("System","You are an expert research writer,write clear,structured and insightful report"),
+        ("human","""Write a detailed report on the topic below.
+        
+        Topic:{topic}
+        Research Gathered:
+        {research}
+        
+        Structure the report as:
+        -Introduction
+        -Key findings (minimum 3 well-explained points)
+        -Conclusion
+        -Sources(list all URLs found in research)
+        
+        Be detailed,factual and professional."""),
+
+    ]
+)
+
+
+writer_chain=writer_prompt | llm | StrOutputParser()
+
+
+
