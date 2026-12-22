@@ -51,3 +51,6 @@ def scrape_tool(url: str) -> str:
 
     except Exception as e:
         return f"Could not scrape url: {str(e)}"
+
+
+
