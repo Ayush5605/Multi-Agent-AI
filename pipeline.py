@@ -41,3 +41,36 @@ def run_research_pipeline(topic:str)->dict:
 
     state['scraped_content']=reader_result['messages'][-1].content
     print("\n scraped result",state["scraped_content"])
+
+    #step3:- writer chain
+    print("\n"+"="*50)
+    print("Step3:- writer chain assembled!...")
+    print("="*50)
+
+    research_combined=(
+        f"SEARCH RESULTS:\n{state['search_results']}\n\n"
+        f"DETAILED SCRAPED CONTENT:\n{state['scraped_content']}"
+)
+
+    state["report"]=writer_chain.invoke(
+    {
+        "topic":topic,
+        "research":research_combined
+    }
+)
+
+    print("\n Final research report \n",state['report'])
+
+
+    print("\n"+"="*50)
+    print("Step4:- critic chain assembled!...")
+    print("="*50)
+
+    state["feedback"]=critic_chain.invoke({
+        "report":state['report']
+
+    })
+
+    print("\n Critic report\n",state['feedback'])
+
+    
