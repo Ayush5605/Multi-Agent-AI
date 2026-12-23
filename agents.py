@@ -4,6 +4,7 @@ from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from tools import web_search, scrape_tool
+from langchain_google_genai import ChatGoogleGenerativeAI
 import os
 from dotenv import load_dotenv
 
@@ -15,6 +16,13 @@ llm = ChatGroq(
     model="openai/gpt-oss-120b",
     api_key=os.getenv("GROQ_API_KEY"),
     temperature=0
+)
+
+llm2=ChatGoogleGenerativeAI(
+    model="gemini-3.5-flash-lite",
+    api_key=os.getenv("GEMINI_API_KEY"),
+    temperature=0
+
 )
 
 
@@ -29,7 +37,7 @@ def build_search_agent():
 # 2nd Agent - Reader Agent
 def build_reader_agent():
     return create_agent(
-        model=llm,
+        model=llm2,
         tools=[scrape_tool]
     )
 
